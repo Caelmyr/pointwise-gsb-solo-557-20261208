@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ridge Fold</title><link rel="stylesheet" href="canopy.css"><script type="module" src="src/ui.mjs"></script></head>
+<body>
+<header><div><h1>Ridge Fold</h1><p>Rivet three canopy panels and measure the folds between them.</p></div></header>
+<main>
+  <div class="worktop">
+    <section><h2>Canopy</h2><canvas id="canopy" width="580" height="318" aria-label="Measured canopy vertices, riveted diagonal braces and triangulated faces"></canvas>
+      <div class="controls"><button id="old">Old corner PNG</button><button id="live">Actual canopy PNG</button></div>
+      <p id="shape" aria-live="polite"></p></section>
+    <div class="stack">
+      <section><h2>Rivet bench</h2><div class="controls"><label>Setup<select id="mode"><option value="work">Manual bench</option><option value="plain">All-A demonstration</option><option value="ridge">A/B/A demonstration</option></select></label><button id="mount">Mount setup</button></div>
+        <div class="controls"><button class="primary" id="brace-a">Rivet A ↘</button><button class="primary" id="brace-b">Rivet B ↙</button></div>
+        <output id="status" aria-live="polite"></output></section>
+      <section><h2>Receiver</h2><div class="controls"><label>Station<select id="site"><option value="standard">Standard</option><option value="raised">Raised</option><option value="covered">Covered</option></select></label><label>Point<select id="step"><option value="0">First</option><option value="1">Second</option></select></label><button id="probe">Measure point</button></div><output id="reading" aria-live="polite"></output><div class="controls"><button id="reading-csv">Points CSV</button></div></section>
+    </div>
+  </div>
+  <div class="worktop lower">
+    <section><h2>Remaining work orders</h2><div class="controls"><label>Total fee ≤<input id="cost" type="number" min="0" value="3"></label><label>Slope jump ≤<input id="peak" type="number" min="0" value="4"></label><button id="find">Find continuations</button></div><p id="offers" aria-live="polite"></p><ul id="choices"></ul></section>
+    <section><h2>Canopy journal</h2><div class="controls"><button id="save">Save rivet archive</button><label class="file">Open rivet archive<input type="file" id="open" accept="application/json,.json"></label><button id="csv">Seams CSV</button></div>
+      <div class="table"><table><thead><tr><th>Panel</th><th>Brace</th><th>Fee</th><th>Center height</th><th>Shared slope</th><th>Jump</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  </div>
+</main>
+</body></html>
