@@ -1,0 +1,24 @@
+a{color:#f0d7b9}
+.grid-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 10px;margin:8px 0}
+.grid-fields label{font-size:.8rem}
+.grid-fields input{width:100%}
+.hint{font-size:.82rem;color:#5d677c}
+.card{border:1px solid #c2cbd9;border-radius:9px;padding:10px 12px;margin:8px 0;background:#f4f6fa}
+.card.readonly{background:#fbf1e6;border-color:#d8b48c}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:4px 0;font-size:.86rem}
+.tag{color:#8a5a2b;font-weight:600}
+.pass{color:#1f6f43}
+.fail{color:#b3261e}
+output{white-space:normal}
+#findings ul{font-size:.88rem}
+header p{font-size:.9rem}
+canvas{max-width:100%;height:auto;touch-action:manipulation}
+@media(max-width:480px){
+  header>div,main{padding:12px 10px}
+  .worktop{grid-template-columns:minmax(0,1fr)}
+  .grid-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls{gap:6px}
+  button,input,select,.file{min-height:40px;padding:7px 8px}
+  h1{font-size:2.1rem}
+}

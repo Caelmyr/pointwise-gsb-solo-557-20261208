@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridge Fold · Independent receiving station</title>
+<link rel="stylesheet" href="canopy.css">
+<link rel="stylesheet" href="rain.css">
+<script type="module" src="src/rain-accept-ui.mjs"></script>
+</head>
+<body>
+<header><div><h1>Independent receiving station</h1><p>Reads only the ordinary source, the current local job and the real hardware files, then re-derives and re-checks everything. Production caches, an incoming passed flag and self-reported litres are never trusted.</p>
+<p><a href="rain.html">← Rain collection bench</a> · <a href="index.html">Rivet bench</a></p></div></header>
+<main>
+  <div class="worktop">
+    <section>
+      <h2>Read-only inputs</h2>
+      <div class="controls">
+        <label class="file">Rivet archive<input type="file" id="open-archive" accept="application/json,.json"></label>
+        <label class="file">Current job<input type="file" id="open-job" accept="application/json,.json"></label>
+        <label class="file">Hardware JSON<input type="file" id="open-hardware" accept="application/json,.json"></label>
+      </div>
+      <button class="primary" id="recheck">Re-verify from source</button>
+      <output id="status" aria-live="polite"></output>
+    </section>
+    <section>
+      <h2>Re-derived evidence</h2>
+      <canvas id="accept-canvas" width="720" height="360" aria-label="Independently re-verified canopy, rain paths, gutter and pipes"></canvas>
+      <div class="controls"><button id="accept-png" disabled>Accepted station PNG</button></div>
+    </section>
+  </div>
+  <div class="worktop lower">
+    <section>
+      <h2>Findings</h2>
+      <div id="findings"></div>
+    </section>
+    <section>
+      <h2>Accepted entity bytes</h2>
+      <p class="hint">On rejection, the previous qualified picture and downloadable bytes are retained; the new incoming hardware is not adopted.</p>
+      <div class="controls">
+        <button id="save-accepted" disabled>Save re-verified hardware JSON</button>
+        <button id="save-accepted-flow" disabled>Save re-verified flow JSON</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

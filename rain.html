@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridge Fold · Rain collection</title>
+<link rel="stylesheet" href="canopy.css">
+<link rel="stylesheet" href="rain.css">
+<script type="module" src="src/rain-ui.mjs"></script>
+</head>
+<body>
+<header><div><h1>Rain collection &amp; gravity delivery</h1><p>Replay a real rivet archive, route finite rain packets over the six triangles, and qualify the gutter and gravity pipe to one vessel.</p>
+<p><a href="index.html">← Rivet bench</a> · <a href="rain-accept.html">Independent receiving station</a></p></div></header>
+<main>
+  <div class="worktop">
+    <section>
+      <h2>Real canopy &amp; finite rain paths</h2>
+      <canvas id="rain-canvas" width="720" height="360" aria-label="Real triangulated canopy with valleys, ridges and finite rain packet paths"></canvas>
+      <div class="controls">
+        <button id="draw-selected">Show selected paths</button>
+        <button id="draw-all">Show all 4800 paths</button>
+        <button id="rain-png">Rain PNG</button>
+      </div>
+      <p id="rain-summary" aria-live="polite"></p>
+      <p class="hint">Click a canopy cell or type a grid cell (i, j) to inspect one packet's real gravity path. No continuous-area integration or fluid simulation is claimed.</p>
+    </section>
+    <div class="stack">
+      <section>
+        <h2>Source archive</h2>
+        <div class="controls">
+          <label class="file">Open rivet archive<input type="file" id="open-archive" accept="application/json,.json"></label>
+          <label class="file">Open full project<input type="file" id="open-project" accept="application/json,.json"></label>
+        </div>
+        <output id="archive-status" aria-live="polite">Open the ordinary rivet archive produced after a real A/B/A (or any fully riveted manual job), or cold-open a saved full project.</output>
+      </section>
+      <section>
+        <h2>Rain / material / vessel job</h2>
+        <div class="controls">
+          <label class="file">Load job JSON<input type="file" id="open-job" accept="application/json,.json"></label>
+          <button id="save-job">Save job JSON</button>
+          <button id="reset-job">Reset job</button>
+        </div>
+        <div class="grid-fields">
+          <label>Rain mm<input id="rain_mm" type="number" step="0.1" value="10"></label>
+          <label>Grid Nx<input id="grid_nx" type="number" step="1" value="120"></label>
+          <label>Grid Ny<input id="grid_ny" type="number" step="1" value="40"></label>
+          <label>Max gutter m<input id="max_gutter_length" type="number" step="0.01" value="1.3"></label>
+          <label>Min delivered L<input id="min_delivered_liters" type="number" step="0.1" value="18"></label>
+          <label>Max pipe m<input id="max_pipe_length" type="number" step="0.01" value="4"></label>
+          <label>Gutter grade<input id="gutter_grade" type="number" step="0.01" value="0.1"></label>
+          <label>Pipe grade<input id="pipe_grade" type="number" step="0.01" value="0.02"></label>
+          <label>Lip height m<input id="lip_height" type="number" step="0.01" value="0.03"></label>
+          <label>Outlet floor m<input id="outlet_floor" type="number" step="0.01" value="0.18"></label>
+          <label>Vessel x<input id="vessel_x" type="number" step="0.1" value="3.1"></label>
+          <label>Vessel y<input id="vessel_y" type="number" step="0.1" value="1.4"></label>
+          <label>Vessel z<input id="vessel_z" type="number" step="0.1" value="-0.5"></label>
+          <label>Vessel radius<input id="vessel_radius" type="number" step="0.01" value="0.12"></label>
+        </div>
+        <button class="primary" id="run">Replay rain &amp; qualify station</button>
+        <output id="job-status" aria-live="polite"></output>
+      </section>
+    </div>
+  </div>
+  <div class="worktop lower">
+    <section>
+      <h2>Inspect one packet</h2>
+      <div class="controls">
+        <label>Cell i<input id="cell-i" type="number" min="0" step="1" value="0"></label>
+        <label>Cell j<input id="cell-j" type="number" min="0" step="1" value="0"></label>
+        <button id="trace-cell">Trace cell</button>
+      </div>
+      <output id="packet-detail" aria-live="polite"></output>
+    </section>
+    <section>
+      <h2>Adopted compromise &amp; reverse trade-off</h2>
+      <div id="tradeoff"></div>
+      <div class="controls">
+        <button id="save-hardware" disabled>Save gutter/pipe JSON</button>
+        <button id="save-flow" disabled>Save rain flow JSON</button>
+        <button id="save-project" disabled>Save full project</button>
+        <button id="station-png" disabled>Station PNG</button>
+      </div>
+      <output id="plan-status" aria-live="polite"></output>
+    </section>
+  </div>
+</main>
+</body>
+</html>
